@@ -1,0 +1,98 @@
+/* ---------- FONTES ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4efff;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    background: linear-gradient(90deg, #5e2bff, #8b5cf6);
+    padding: 15px 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.navbar-brand {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: white !important;
+}
+
+.navbar .nav-link,
+.navbar .btn {
+    color: white !important;
+}
+
+.navbar .btn-outline-light {
+    border-color: white;
+}
+
+.navbar .btn-outline-light:hover {
+    background: white;
+    color: #5e2bff !important;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+h1, h2, h3 {
+    color: #5e2bff;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.btn-purple {
+    background: #6d28d9;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.btn-purple:hover {
+    background: #5b21b6;
+}
+
+.list-group-item {
+    border-radius: 12px !important;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+}
+
+.list-group-item strong {
+    font-size: 1.1rem;
+}
+
+.text-decoration-line-through {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.footer {
+    background: linear-gradient(90deg, #5e2bff, #8b5cf6);
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    margin-top: 40px;
+    font-size: 0.9rem;
+}
+
+.footer a {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer a:hover {
+    opacity: 0.8;
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Ი𐑼 Jogo da Lista de Tarefas!ֶָ֢ ⊹𐙚</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+ {% load static %}
+<link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+
+</head>
+<body class="bg-light">
+<nav class="navbar-custom">
+  <div class="container text-center">
+    <a class="brand" href="{% url 'tasks:home' %}">Lista de Tarefas⋆. 𐙚 ˚</a>
+  </div>
+</nav>
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'tasks:home' %}">⤷ ゛Jogo da Lista de Tarefas! ˎˊ˗</a>
+    <div class="ms-auto">
+      {% if user.is_authenticated %}
+        <span class="text-white me-2">Bem vinda(o)! {{ user.username }} (Lv {{ user.profile.level }})𐙚</span>
+      {% else %}
+        <a class="btn btn-outline-light btn-sm" href="{% url 'login' %}">Login</a>
+        <a class="btn btn-light btn-sm ms-2" href="{% url 'tasks:signup' %}">Cadastrar</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4">
+  {% block content %}{% endblock %}
+</div>
+
+<div class="footer">
+   <p>Por: Ana Vitória, Cleriston, Alice, José Ricardo e Marcos Felipe. 2025</p>
+</div>
+
+
+</body>
+</html>

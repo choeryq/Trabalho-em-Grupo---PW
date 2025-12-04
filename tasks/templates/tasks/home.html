@@ -1,0 +1,60 @@
+{% extends 'tasks/base.html' %}
+{% load humanize %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>✩°｡🧸𓏲⋆.🧺𖦹 ₊˚</h3>
+    <ul class="list-group">
+      {% for task in tasks %}
+      <li class="list-group-item d-flex justify-content-between align-items-start">
+        <div>
+          <strong {% if task.done %}class="text-decoration-line-through"{% endif %}>{{ task.title }}</strong>
+          <div class="small text-muted">{{ task.description|linebreaksbr }}</div>
+          <div class="small">Pontos: {{ task.points }}</div>
+        </div>
+        <div class="btn-group">
+          <form method="post" action="{% url 'tasks:task_toggle' task.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-sm {% if task.done %}btn-success{% else %}btn-outline-success{% endif %}">
+              {% if task.done %}Concluído{% else %}Marcar{% endif %}
+            </button>
+          </form>
+          <form method="post" action="{% url 'tasks:task_delete' task.pk %}" onsubmit="return confirm('Deletar tarefa?');">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-danger ms-1">Deletar tarefas</button>
+          </form>
+        </div>
+      </li>
+      {% empty %}
+      <li class="list-group-item">╰┈➤ Nenhuma tarefa — crie a primeira! ₊˚⊹ᰔ</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>Perfil</h5>
+        <p>XP: {{ profile.xp }}<br>Level do usuário: {{ profile.level }}</p>
+        <div class="progress">
+          {% with profile.xp|add:"0" as xp %}
+            {% with remainder=xp|divisibleby:100 %}
+            {% endwith %}
+          {% endwith %}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <h5>Criar Nova Tarefa</h5>
+        <form method="post" action="{% url 'tasks:task_create' %}">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button class="btn btn-primary">Criar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
